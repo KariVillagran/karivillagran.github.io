@@ -1,5 +1,647 @@
----
-layout: home
-title: Notas personales
-subtitle: Un sitio más sobre opiniones, tech y trabajo(?) 🦊
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ana Villagrán Ibarra — Principal Cloud, Data &amp; Agentic AI Architect</title>
+  <meta name="description" content="Ana Karina Villagrán Ibarra — Production-Grade Agentic AI, Cloud SRE & Data Architect with 15+ years building distributed systems, Kubernetes, Terraform, BigQuery/dbt, and secure MCP platforms. CS Lecturer in Chile." />
+  <link rel="canonical" href="https://karivillagran.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ana Villagrán Ibarra — Principal Cloud, Data &amp; Agentic AI Architect" />
+  <meta property="og:description" content="15+ years taking Cloud Infrastructure, Data Platforms, and Agentic AI systems from prototype to 24/7 production." />
+  <meta property="og:url" content="https://karivillagran.github.io/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ana Karina Villagrán Ibarra",
+    "alternateName": ["Ana Villagrán Ibarra", "KariVillagran"],
+    "url": "https://karivillagran.github.io/",
+    "jobTitle": "Production-Grade Agentic AI, Cloud SRE & Data Architect",
+    "description": "Computer Engineer with 15+ years of experience across distributed systems, Kubernetes, Terraform, 24/7 SRE, BigQuery/dbt data platforms, and production multi-agent AI & MCP systems.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Santiago",
+      "addressCountry": "CL"
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Universidad de Santiago de Chile (USACH)" },
+      { "@type": "CollegeOrUniversity", "name": "Duoc UC" }
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/ana-villagran-ibarra/",
+      "https://github.com/KariVillagran",
+      "https://hackernoon.com/u/anavillagran",
+      "https://lai2b.diinf.usach.cl/publications/metodo-de-clustering-multi-objetivo-para-el-analisis-de-datos-de-expresion-genica/"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --navy: #0B2545;
+      --navy-2: #134074;
+      --indigo: #4338CA;
+      --indigo-soft: #EEF2FF;
+      --emerald: #059669;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 37, 69, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 0.96rem;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #CBD5E1;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--navy);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0B2545 0%, #134074 58%, #1E1B4B 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 42px 38px;
+      margin-bottom: 44px;
+      box-shadow: 0 20px 45px -20px rgba(11, 37, 69, 0.5);
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 30px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding: 30px 24px; text-align: left; }
+    }
+    .avatar-wrap {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,0.35);
+      overflow: hidden;
+      background: rgba(255,255,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-kicker {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #93C5FD;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-role {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #E0E7FF;
+      margin-bottom: 12px;
+    }
+    .hero-summary {
+      font-size: 0.94rem;
+      color: #CBD5E1;
+      max-width: 680px;
+      margin-bottom: 22px;
+    }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.12s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-light { background: #fff; color: var(--navy); }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+    /* Sections */
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 76px;
+    }
+    .sec-kicker {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+    section h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 22px;
+      max-width: 720px;
+    }
+
+    /* Pillars */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px -12px rgba(15, 23, 42, 0.12);
+    }
+    .pillar { border-top: 4px solid var(--indigo); }
+    .pillar:nth-child(2) { border-top-color: #0284C7; }
+    .pillar:nth-child(3) { border-top-color: #059669; }
+    .pillar:nth-child(4) { border-top-color: #D97706; }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      background: #F1F5F9;
+      color: #334155;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Case Studies */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .case-badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .case-metric {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .role-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy-2);
+      border-radius: 12px;
+      padding: 18px 22px;
+    }
+    .role-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .role-title { font-weight: 800; font-size: 0.98rem; color: var(--navy); }
+    .role-org { color: var(--indigo); font-weight: 700; }
+    .role-dates { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }
+    .role-card p { font-size: 0.87rem; color: var(--muted); }
+
+    /* Research & Teaching */
+    .pub-link {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--indigo);
+      text-decoration: none;
+    }
+    .pub-link:hover { text-decoration: underline; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.83rem;
+    }
+    footer a { color: var(--navy-2); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">Ana Villagrán Ibarra</a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#pillars" data-i18n="nav_pillars">Focus</a>
+          <a href="#architecture" data-i18n="nav_arch">Production Systems</a>
+          <a href="#experience" data-i18n="nav_exp">Experience</a>
+          <a href="#research" data-i18n="nav_research">Research &amp; Teaching</a>
+        </nav>
+        <div class="lang-toggle" aria-label="Language switcher">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-es" onclick="setLang('es')">ES</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="avatar-wrap" id="avatarWrap">
+        <img src="assets/avatar.jpg" alt="Ana Karina Villagrán Ibarra" onerror="this.remove(); document.getElementById('avatarWrap').textContent='AV';" />
+      </div>
+      <div>
+        <span class="hero-kicker" data-i18n="hero_kicker">Santiago, Chile · Global Remote &amp; Hybrid · 15+ Years</span>
+        <h1>Ana Karina Villagrán Ibarra</h1>
+        <div class="hero-role" data-i18n="hero_role">Production-Grade Agentic AI, Cloud SRE &amp; Data Architect · Founding Engineering Lead · CS Lecturer</div>
+        <p class="hero-summary" data-i18n="hero_summary">
+          Computer Engineer (USACH) bridging cloud infrastructure, 24/7 SRE, cloud data platforms, and production multi-agent AI &amp; MCP systems. I turn complex prototypes into observable, multi-tenant, cost-governed production architectures.
+        </p>
+        <div class="hero-links">
+          <a class="btn btn-light" href="https://www.linkedin.com/in/ana-villagran-ibarra/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/KariVillagran" target="_blank" rel="noopener">GitHub (@KariVillagran)</a>
+          <a class="btn btn-ghost" href="https://hackernoon.com/u/anavillagran" target="_blank" rel="noopener">HackerNoon (@anavillagran)</a>
+          <a class="btn btn-ghost" href="mailto:akarinavillagrani@gmail.com">akarinavillagrani@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 PILLARS -->
+    <section id="pillars">
+      <div class="sec-kicker" data-i18n="p_kicker">01 · Core Capabilities</div>
+      <h2 data-i18n="p_title">From AI Demos to 24/7 Production Systems</h2>
+      <p class="sec-sub" data-i18n="p_sub">Full-spectrum architecture across four layers that rarely live in the same profile.</p>
+      <div class="grid-4">
+        <div class="card pillar">
+          <h3 data-i18n="p1_t">Cloud Infra &amp; 24/7 SRE</h3>
+          <p data-i18n="p1_d">Multi-cloud infrastructure as code, Kubernetes operations, keyless CI/CD, production incident forensics, PostgreSQL internals, and FinOps cost governance.</p>
+          <div class="tags"><span class="tag">GCP</span><span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span></div>
+        </div>
+        <div class="card pillar">
+          <h3 data-i18n="p2_t">Agentic AI &amp; Secure MCP</h3>
+          <p data-i18n="p2_d">Multi-agent orchestration, asynchronous turn buffering, secure OAuth 2.1 + PKCE MCP servers, multimodal OCR/Vision pipelines, and production evals.</p>
+          <div class="tags"><span class="tag">MCP</span><span class="tag">OAuth 2.1</span><span class="tag">Google ADK</span><span class="tag">LangChain</span></div>
+        </div>
+        <div class="card pillar">
+          <h3 data-i18n="p3_t">Data Platforms &amp; BI-as-Code</h3>
+          <p data-i18n="p3_d">Real-time CDC pipelines over private networks, incremental dbt Medallion warehouses, declarative Superset BI-as-Code, and applied statistical modeling.</p>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">BigQuery</span><span class="tag">dbt</span><span class="tag">Superset</span></div>
+        </div>
+        <div class="card pillar">
+          <h3 data-i18n="p4_t">Engineering Governance</h3>
+          <p data-i18n="p4_d">Spec-Driven Development, architectural decision records (ADRs), multi-tenant Row-Level Security (RLS), and clear technical communication honed through university teaching.</p>
+          <div class="tags"><span class="tag">TypeScript</span><span class="tag">Python</span><span class="tag">RLS</span><span class="tag">ADRs</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTION ARCHITECTURE CASE STUDIES -->
+    <section id="architecture">
+      <div class="sec-kicker" data-i18n="a_kicker">02 · Production Systems &amp; Patterns</div>
+      <h2 data-i18n="a_title">Selected Architecture Work (Sanitized)</h2>
+      <p class="sec-sub" data-i18n="a_sub">Representative engineering challenges solved in production environments — focused on concurrency, security, reliability, and cost control.</p>
+      <div class="grid-2">
+        <div class="card">
+          <span class="case-badge">Database SRE · FinOps</span>
+          <h3 data-i18n="c1_t">PostgreSQL 17 WAL Bloat Forensics</h3>
+          <p data-i18n="c1_d">Diagnosed an orphaned logical replication slot retaining 1.72 TB of WAL segments for only 1.9 GB of real data (+18.4 GiB/day growth). Released WAL bloat in 80 seconds and migrated cleanly to a bounded instance.</p>
+          <div class="case-metric" data-i18n="c1_m">Storage cost: ~$350/mo → ~$4/mo · 99.9% waste eliminated</div>
+        </div>
+        <div class="card">
+          <span class="case-badge">Agentic Infra · Security</span>
+          <h3 data-i18n="c2_t">Multi-Tenant MCP Server with OAuth 2.1 + PKCE</h3>
+          <p data-i18n="c2_d">Designed an enterprise Model Context Protocol server with RFC 9728/8414/7591 OAuth 2.1 + PKCE S256, isolated per-session SSE servers, strictly read-only database access, and draft-state mutation delegation to the BFF.</p>
+          <div class="case-metric" data-i18n="c2_m">Strict CQRS isolation · Zero direct LLM writes to Postgres</div>
+        </div>
+        <div class="card">
+          <span class="case-badge">Distributed AI · Concurrency</span>
+          <h3 data-i18n="c3_t">Asynchronous Multimodal Agent Orchestration</h3>
+          <p data-i18n="c3_d">Solved real-world messaging bursts (photos, audio, fragmented messages) via temporal turn buffering, debounce queues, a periodic Turn Reaper for orphan recovery, hierarchical context compression, and multi-agent closure consensus.</p>
+          <div class="case-metric" data-i18n="c3_m">Eliminated webhook race conditions &amp; duplicate LLM calls</div>
+        </div>
+        <div class="card">
+          <span class="case-badge">Data Platform · BI-as-Code</span>
+          <h3 data-i18n="c4_t">CDC to BigQuery, dbt Medallion &amp; Declarative BI</h3>
+          <p data-i18n="c4_d">Provisioned Terraform Datastream CDC over Private Service Connect into daily-partitioned BigQuery Bronze tables, 50+ incremental dbt Silver/Gold models via keyless WIF CI/CD, and 1,000+ declarative Superset charts with zero virtual SQL.</p>
+          <div class="case-metric" data-i18n="c4_m">100% IaC &amp; BI-as-Code · Closed-form Gamma-Poisson &amp; Kaplan-Meier SQL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="sec-kicker" data-i18n="e_kicker">03 · Career Trajectory</div>
+      <h2 data-i18n="e_title">15+ Years of Production Engineering &amp; Leadership</h2>
+      <p class="sec-sub" data-i18n="e_sub">Consistent progression across B2B SaaS, European enterprise SRE, multi-cloud consulting, retail scale, fintech, and mission-critical regulatory systems.</p>
+      <div class="timeline">
+        <div class="role-card">
+          <div class="role-head">
+            <div><span class="role-title" data-i18n="r1_t">Founding Architect &amp; Head of Engineering</span> · <span class="role-org">Canai (B2B SaaS)</span></div>
+            <span class="role-dates" data-i18n="r1_d">Nov 2025 – Present</span>
+          </div>
+          <p data-i18n="r1_p">End-to-end architecture across GCP/AWS, Terraform, NestJS, Python, PostgreSQL RLS, Datastream CDC + BigQuery/dbt + Superset BI-as-Code, multimodal AI agents, and OAuth 2.1 MCP infrastructure.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-head">
+            <div><span class="role-title">SRE Tech Lead</span> · <span class="role-org" data-i18n="r2_o">Globant (Tier-1 European Enterprise Client)</span></div>
+            <span class="role-dates">Oct 2024 – Nov 2025</span>
+          </div>
+          <p data-i18n="r2_p">Technical Lead of the 24/7 AWS SRE practice for a tier-1 European enterprise client — owning microservices reliability, CI/CD automation, network hardening, and observability (Prometheus, Grafana, Datadog, CloudWatch).</p>
+        </div>
+        <div class="role-card">
+          <div class="role-head">
+            <div><span class="role-title" data-i18n="r3_t">Digital Technology Lead (Promoted) &amp; Senior DevOps Engineer</span> · <span class="role-org">Tactech</span></div>
+            <span class="role-dates" data-i18n="r3_d">Sep 2021 – Oct 2024 (3+ yrs)</span>
+          </div>
+          <p data-i18n="r3_p">Promoted to lead the technology division across multi-cloud Terraform/Terragrunt (AWS, GCP, Azure), Kubernetes, CI/CD, and FinOps client advisory. Includes fixed-term GCP genomics infrastructure automation engagement (Genosur, 2023).</p>
+        </div>
+        <div class="role-card">
+          <div class="role-head">
+            <div><span class="role-title">Senior Backend &amp; Infrastructure Engineer</span> · <span class="role-org">Neat (Fintech)</span></div>
+            <span class="role-dates">Sep 2020 – Sep 2021</span>
+          </div>
+          <p data-i18n="r4_p">Designed and built backend payment services and integrations in TypeScript, NestJS, and GCP; led production releases and Tier-3 database troubleshooting.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-head">
+            <div><span class="role-title">Tech Lead &amp; DataOps Engineer</span> · <span class="role-org" data-i18n="r5_o">Falabella Group</span></div>
+            <span class="role-dates" data-i18n="r5_d">Oct 2018 – Sep 2020 (2 yrs)</span>
+          </div>
+          <p data-i18n="r5_p">Led multidisciplinary software &amp; data science squads (ML categorization, Click &amp; Collect, virtual assistants) and operated hybrid Kubernetes clusters (on-prem RKE and GCP GKE) with GitLab CI and data governance.</p>
+        </div>
+        <div class="role-card">
+          <div class="role-head">
+            <div><span class="role-title" data-i18n="r6_t">GIS Software Engineer &amp; Regulatory BI Developer</span> · <span class="role-org">Georesearch, CSW &amp; SEC</span></div>
+            <span class="role-dates" data-i18n="r6_d">Aug 2011 – Oct 2018 (7 yrs)</span>
+          </div>
+          <p data-i18n="r6_p">Built geospatial web platforms (Node.js, PostGIS, GDAL, ArcGIS/React) and migrated Chile's national Regulatory Accounting Calculation Engine and BI systems (Oracle PL/SQL, C#, IBM Cognos, SybaseIQ) at SEC.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH, TEACHING & CERTS -->
+    <section id="research">
+      <div class="sec-kicker" data-i18n="t_kicker">04 · Research, Teaching &amp; Credentials</div>
+      <h2 data-i18n="t_title">Scientific Foundations &amp; Academic Teaching</h2>
+      <div class="grid-2">
+        <div class="card">
+          <span class="case-badge">Published Thesis · LAI2B / USACH</span>
+          <h3 data-i18n="res_t">Multi-Objective Clustering for Gene Expression Data Analysis</h3>
+          <p data-i18n="res_d">Ingeniería Civil en Informática (USACH, 2015–2018 · Thesis 6.6/7.0). Designed multi-objective optimization &amp; Pareto front clustering tuned with F-Race on bioinformatics datasets at LAI2B. Prior degree: Software Engineering (Duoc UC, 2010–2014).</p>
+          <a class="pub-link" href="https://lai2b.diinf.usach.cl/publications/metodo-de-clustering-multi-objetivo-para-el-analisis-de-datos-de-expresion-genica/" target="_blank" rel="noopener" data-i18n="res_link">View publication record at LAI2B USACH →</a>
+        </div>
+        <div class="card">
+          <span class="case-badge" data-i18n="edu_badge">Teaching &amp; Certifications</span>
+          <h3 data-i18n="edu_t">Adjunct CS Professor &amp; Cloud Credentials</h3>
+          <p data-i18n="edu_d">Part-Time Evening Lecturer at <strong>Duoc UC</strong> (2024–Present) teaching Database Programming, Platform Integration, Spring/Python APIs, and Git/GitHub CI. Former Teaching Assistant at <strong>USACH</strong> (Databases &amp; Computation Theory).</p>
+          <div class="tags">
+            <span class="tag">AWS Certified Cloud Practitioner</span>
+            <span class="tag">AWS Academy Accredited Educator</span>
+            <span class="tag">Azure AZ-104 (2020–2022)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© 2026 Ana Karina Villagrán Ibarra · Santiago, Chile</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="https://www.linkedin.com/in/ana-villagran-ibarra/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/KariVillagran" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://hackernoon.com/u/anavillagran" target="_blank" rel="noopener">HackerNoon</a>
+        <a href="mailto:akarinavillagrani@gmail.com">Email</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const copy = {
+      en: {
+        nav_pillars: 'Focus', nav_arch: 'Production Systems', nav_exp: 'Experience', nav_research: 'Research & Teaching',
+        hero_kicker: 'Santiago, Chile · Global Remote & Hybrid · 15+ Years',
+        hero_role: 'Production-Grade Agentic AI, Cloud SRE & Data Architect · Founding Engineering Lead · CS Lecturer',
+        hero_summary: 'Computer Engineer (USACH) bridging cloud infrastructure, 24/7 SRE, cloud data platforms, and production multi-agent AI & MCP systems. I turn complex prototypes into observable, multi-tenant, cost-governed production architectures.',
+        p_kicker: '01 · Core Capabilities', p_title: 'From AI Demos to 24/7 Production Systems',
+        p_sub: 'Full-spectrum architecture across four layers that rarely live in the same profile.',
+        p1_t: 'Cloud Infra & 24/7 SRE', p1_d: 'Multi-cloud infrastructure as code, Kubernetes operations, keyless CI/CD, production incident forensics, PostgreSQL internals, and FinOps cost governance.',
+        p2_t: 'Agentic AI & Secure MCP', p2_d: 'Multi-agent orchestration, asynchronous turn buffering, secure OAuth 2.1 + PKCE MCP servers, multimodal OCR/Vision pipelines, and production evals.',
+        p3_t: 'Data Platforms & BI-as-Code', p3_d: 'Real-time CDC pipelines over private networks, incremental dbt Medallion warehouses, declarative Superset BI-as-Code, and applied statistical modeling.',
+        p4_t: 'Engineering Governance', p4_d: 'Spec-Driven Development, architectural decision records (ADRs), multi-tenant Row-Level Security (RLS), and clear technical communication honed through university teaching.',
+        a_kicker: '02 · Production Systems & Patterns', a_title: 'Selected Architecture Work (Sanitized)',
+        a_sub: 'Representative engineering challenges solved in production environments — focused on concurrency, security, reliability, and cost control.',
+        c1_t: 'PostgreSQL 17 WAL Bloat Forensics', c1_d: 'Diagnosed an orphaned logical replication slot retaining 1.72 TB of WAL segments for only 1.9 GB of real data (+18.4 GiB/day growth). Released WAL bloat in 80 seconds and migrated cleanly to a bounded instance.', c1_m: 'Storage cost: ~$350/mo → ~$4/mo · 99.9% waste eliminated',
+        c2_t: 'Multi-Tenant MCP Server with OAuth 2.1 + PKCE', c2_d: 'Designed an enterprise Model Context Protocol server with RFC 9728/8414/7591 OAuth 2.1 + PKCE S256, isolated per-session SSE servers, strictly read-only database access, and draft-state mutation delegation to the BFF.', c2_m: 'Strict CQRS isolation · Zero direct LLM writes to Postgres',
+        c3_t: 'Asynchronous Multimodal Agent Orchestration', c3_d: 'Solved real-world messaging bursts (photos, audio, fragmented messages) via temporal turn buffering, debounce queues, a periodic Turn Reaper for orphan recovery, hierarchical context compression, and multi-agent closure consensus.', c3_m: 'Eliminated webhook race conditions & duplicate LLM calls',
+        c4_t: 'CDC to BigQuery, dbt Medallion & Declarative BI', c4_d: 'Provisioned Terraform Datastream CDC over Private Service Connect into daily-partitioned BigQuery Bronze tables, 50+ incremental dbt Silver/Gold models via keyless WIF CI/CD, and 1,000+ declarative Superset charts with zero virtual SQL.', c4_m: '100% IaC & BI-as-Code · Closed-form Gamma-Poisson & Kaplan-Meier SQL',
+        e_kicker: '03 · Career Trajectory', e_title: '15+ Years of Production Engineering & Leadership',
+        e_sub: 'Consistent progression across B2B SaaS, European enterprise SRE, multi-cloud consulting, retail scale, fintech, and mission-critical regulatory systems.',
+        r1_t: 'Founding Architect & Head of Engineering', r1_d: 'Nov 2025 – Present', r1_p: 'End-to-end architecture across GCP/AWS, Terraform, NestJS, Python, PostgreSQL RLS, Datastream CDC + BigQuery/dbt + Superset BI-as-Code, multimodal AI agents, and OAuth 2.1 MCP infrastructure.',
+        r2_o: 'Globant (Tier-1 European Enterprise Client)', r2_p: 'Technical Lead of the 24/7 AWS SRE practice for a tier-1 European enterprise client — owning microservices reliability, CI/CD automation, network hardening, and observability (Prometheus, Grafana, Datadog, CloudWatch).',
+        r3_t: 'Digital Technology Lead (Promoted) & Senior DevOps Engineer', r3_d: 'Sep 2021 – Oct 2024 (3+ yrs)', r3_p: 'Promoted to lead the technology division across multi-cloud Terraform/Terragrunt (AWS, GCP, Azure), Kubernetes, CI/CD, and FinOps client advisory. Includes fixed-term GCP genomics infrastructure automation engagement (Genosur, 2023).',
+        r4_p: 'Designed and built backend payment services and integrations in TypeScript, NestJS, and GCP; led production releases and Tier-3 database troubleshooting.',
+        r5_o: 'Falabella Group', r5_d: 'Oct 2018 – Sep 2020 (2 yrs)', r5_p: 'Led multidisciplinary software & data science squads (ML categorization, Click & Collect, virtual assistants) and operated hybrid Kubernetes clusters (on-prem RKE and GCP GKE) with GitLab CI and data governance.',
+        r6_t: 'GIS Software Engineer & Regulatory BI Developer', r6_d: 'Aug 2011 – Oct 2018 (7 yrs)', r6_p: 'Built geospatial web platforms (Node.js, PostGIS, GDAL, ArcGIS/React) and migrated Chile\'s national Regulatory Accounting Calculation Engine and BI systems (Oracle PL/SQL, C#, IBM Cognos, SybaseIQ) at SEC.',
+        t_kicker: '04 · Research, Teaching & Credentials', t_title: 'Scientific Foundations & Academic Teaching',
+        res_t: 'Multi-Objective Clustering for Gene Expression Data Analysis', res_d: 'Ingeniería Civil en Informática (USACH, 2015–2018 · Thesis 6.6/7.0). Designed multi-objective optimization & Pareto front clustering tuned with F-Race on bioinformatics datasets at LAI2B. Prior degree: Software Engineering (Duoc UC, 2010–2014).', res_link: 'View publication record at LAI2B USACH →',
+        edu_badge: 'Teaching & Certifications', edu_t: 'Adjunct CS Professor & Cloud Credentials', edu_d: 'Part-Time Evening Lecturer at <strong>Duoc UC</strong> (2024–Present) teaching Database Programming, Platform Integration, Spring/Python APIs, and Git/GitHub CI. Former Teaching Assistant at <strong>USACH</strong> (Databases & Computation Theory).'
+      },
+      es: {
+        nav_pillars: 'Especialidad', nav_arch: 'Sistemas en Producción', nav_exp: 'Trayectoria', nav_research: 'Investigación y Docencia',
+        hero_kicker: 'Santiago, Chile · Remoto Global e Híbrido · +15 Años',
+        hero_role: 'Arquitecta de IA Agéntica, Cloud SRE y Datos en Producción · Líder de Ingeniería · Docente Informática',
+        hero_summary: 'Ingeniera Civil en Informática (USACH) conectando infraestructura cloud, operación SRE 24/7, plataformas de datos y sistemas de IA agéntica / MCP en producción. Llevo prototipos complejos a arquitecturas observables, multi-tenant y con control de costos.',
+        p_kicker: '01 · Pilares Técnicos', p_title: 'De la Demo de IA a Sistemas en Producción 24/7',
+        p_sub: 'Arquitectura de extremo a extremo cruzando cuatro capas que rara vez conviven en un mismo perfil.',
+        p1_t: 'Cloud Infra & SRE 24/7', p1_d: 'Infraestructura multi-cloud como código, operación Kubernetes, CI/CD sin llaves, forense de incidentes, internos de PostgreSQL y gobierno FinOps.',
+        p2_t: 'IA Agéntica & MCP Seguro', p2_d: 'Orquestación multi-agente, buffering asíncrono de turnos, servidores MCP con OAuth 2.1 + PKCE, pipelines OCR/Visión multimodal y evals en producción.',
+        p3_t: 'Plataformas de Datos & BI-as-Code', p3_d: 'Replicación CDC en tiempo real sobre redes privadas, modelos dbt Medallion incrementales, Apache Superset declarativo como código y modelamiento estadístico.',
+        p4_t: 'Gobernanza de Ingeniería', p4_d: 'Spec-Driven Development, registros de decisión (ADRs), Row-Level Security (RLS) multi-tenant y comunicación técnica clara reforzada por la docencia universitaria.',
+        a_kicker: '02 · Arquitectura Aplicada', a_title: 'Casos de Ingeniería en Producción (Sanitizados)',
+        a_sub: 'Desafíos representativos resueltos en producción con foco en concurrencia, seguridad, confiabilidad y control de costos.',
+        c1_t: 'Forense de WAL Bloat en PostgreSQL 17', c1_d: 'Diagnóstico de un slot de replicación lógica huérfano reteniendo 1,72 TB de WAL para solo 1,9 GB de datos reales (+18,4 GiB/día). Liberación del WAL en 80 segundos y migración limpia a instancia acotada.', c1_m: 'Costo de disco: ~$350/mes → ~$4/mes · 99,9% desperdicio eliminado',
+        c2_t: 'Servidor MCP Multi-Tenant con OAuth 2.1 + PKCE', c2_d: 'Diseño de servidor Model Context Protocol con OAuth 2.1 + PKCE S256 (RFC 9728/8414/7591), sesiones SSE aisladas, acceso estrictamente solo lectura a PostgreSQL y delegación de mutaciones en estado DRAFT al BFF.', c2_m: 'Aislamiento CQRS estricto · Cero escrituras directas del LLM a BD',
+        c3_t: 'Orquestación de Agentes Multimodales Asíncronos', c3_d: 'Manejo de ráfagas reales de mensajería (fotos, audios, textos cortados) con buffering temporal, colas debounce, Turn Reaper periódico, compresión jerárquica de contexto y consenso de cierre multi-agente.', c3_m: 'Eliminación de race conditions e invocaciones duplicadas al LLM',
+        c4_t: 'Datastream CDC, dbt Medallion y BI-as-Code', c4_d: 'Terraform Datastream CDC sobre Private Service Connect hacia tablas BigQuery particionadas por día, 50+ modelos dbt incrementales con CI/CD WIF sin llaves y 1.000+ gráficos declarativos en Superset sin SQL virtual.', c4_m: '100% IaC & BI-as-Code · Modelos Gamma-Poisson y Kaplan-Meier en SQL',
+        e_kicker: '03 · Trayectoria', e_title: '+15 Años en Ingeniería de Producción y Liderazgo',
+        e_sub: 'Progresión continua en SaaS B2B, operación SRE para clientes enterprise europeos, consultoría multi-cloud, retail, fintech y sistemas regulatorios críticos.',
+        r1_t: 'Arquitecta Fundadora & Head of Engineering', r1_d: 'Nov 2025 – Presente', r1_p: 'Arquitectura end-to-end en GCP/AWS, Terraform, NestJS, Python, PostgreSQL RLS, Datastream CDC + BigQuery/dbt + Superset BI-as-Code, agentes IA multimodales e infraestructura MCP OAuth 2.1.',
+        r2_o: 'Globant (Cliente Enterprise Europa Tier-1)', r2_p: 'Líder técnica del equipo SRE 24/7 en AWS para un cliente europeo tier-1 — confiabilidad de microservicios, CI/CD, seguridad de red y observabilidad (Prometheus, Grafana, Datadog, CloudWatch).',
+        r3_t: 'Digital Technology Lead (Ascendida) & Senior DevOps Engineer', r3_d: 'Sep 2021 – Oct 2024 (3+ años)', r3_p: 'Ascendida a líder del área tecnológica: Terraform/Terragrunt multi-cloud (AWS, GCP, Azure), Kubernetes, CI/CD y asesoría FinOps. Incluye proyecto a plazo fijo de automatización GCP para genómica (Genosur, 2023).',
+        r4_p: 'Diseño y desarrollo de servicios backend e integraciones de pago en TypeScript, NestJS y GCP; puestas en producción y soporte nivel 3 de base de datos.',
+        r5_o: 'Grupo Falabella', r5_d: 'Oct 2018 – Sep 2020 (2 años)', r5_p: 'Liderazgo de equipos multidisciplinarios (software y data science: modelos ML de categorización, Click & Collect, asistentes virtuales) y operación de clústeres Kubernetes híbridos (RKE on-prem y GKE en GCP).',
+        r6_t: 'Ingeniera GIS & Desarrolladora de Sistemas BI Regulatorios', r6_d: 'Ago 2011 – Oct 2018 (7 años)', r6_p: 'Plataformas geoespaciales fullstack (Node.js, PostGIS, GDAL, ArcGIS/React) y migración del Motor Nacional de Contabilidad Regulatoria y sistemas BI (Oracle PL/SQL, C#, IBM Cognos, SybaseIQ) en la SEC.',
+        t_kicker: '04 · Investigación, Docencia y Credenciales', t_title: 'Base Científica y Docencia Universitaria',
+        res_t: 'Método de clustering multi-objetivo para datos de expresión génica', res_d: 'Ingeniería Civil en Informática (USACH, 2015–2018 · Tesis 6.6/7.0). Optimización multi-objetivo y fronteras de Pareto sintonizadas con F-Race sobre datos bioinformáticos en LAI2B. Título previo: Ingeniería en Informática (Duoc UC, 2010–2014).', res_link: 'Ver registro de publicación en LAI2B USACH →',
+        edu_badge: 'Docencia y Certificaciones', edu_t: 'Docente Universitaria y Credenciales Cloud', edu_d: 'Docente vespertina part-time en <strong>Duoc UC</strong> (2024–Presente) en Programación de Bases de Datos, Integración de Plataformas, APIs Spring/Python y Git/GitHub CI. Ex-ayudante en <strong>USACH</strong> (Bases de Datos y Teoría de la Computación).'
+      }
+    };
+
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+      const dict = copy[lang] || copy.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      try { localStorage.setItem('akvi_site_lang', lang); } catch(e) {}
+    }
+
+    const saved = (() => { try { return localStorage.getItem('akvi_site_lang'); } catch(e) { return null; } })();
+    setLang(saved || 'en');
+  </script>
+</body>
+</html>

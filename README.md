@@ -1,8 +1,7 @@
-# Blog
-# Credits
+# Ana Villagrán Ibarra — Personal Portfolio (`karivillagran.github.io`)
 
-[![](https://i.imgur.com/zNBkzj1.png)](https://beautifuljekyll.com/plans/)
+Bilingual (EN/ES) static portfolio and technical hub for **Ana Karina Villagrán Ibarra** — Production-Grade Agentic AI, Cloud SRE & Data Architect.
 
-This template was not made *entirely* from scratch. I'd like to give special thanks to [Jekyll Now](https://github.com/barryclark/jekyll-now) and [Bootstrap Clean Blog](https://github.com/IronSummitMedia/startbootstrap-clean-blog), from whom I've taken several ideas initially.
-
-I'd also like to thank [Dr. Jekyll's Themes](https://drjekyllthemes.github.io/), [Jekyll Themes](http://jekyllthemes.org/), and another [Jekyll Themes](http://jekyllrc.github.io/jekyllthemes/) for featuring Beautiful Jekyll in their Jekyll theme directories.
+- **Live site:** [https://karivillagran.github.io/](https://karivillagran.github.io/)
+- **Stack:** Zero-dependency semantic HTML5 / CSS3 / Vanilla JS, served directly via GitHub Pages (`.nojekyll`) with Schema.org `Person` JSON-LD metadata and `sitemap.xml`.
+- **Sections:** Core Production Pillars, Sanitized Architecture Case Studies, 15+ Year Career Timeline, Published Research (LAI2B / USACH), Academic Teaching (Duoc UC), and Cloud Certifications.
