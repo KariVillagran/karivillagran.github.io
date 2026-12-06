@@ -32,7 +32,7 @@
       "https://www.linkedin.com/in/ana-villagran-ibarra/",
       "https://github.com/KariVillagran",
       "https://hackernoon.com/u/anavillagran",
-      "https://lai2b.diinf.usach.cl/publications/metodo-de-clustering-multi-objetivo-para-el-analisis-de-datos-de-expresion-genica/"
+      "https://repositorio.usach.cl/permalink/56USACH_INST/p6m9oe/alma991885523806116"
     ]
   }
   </script>
@@ -384,7 +384,6 @@
       <div class="nav-right">
         <nav class="nav-links">
           <a href="#pillars" data-i18n="nav_pillars">Focus</a>
-          <a href="#architecture" data-i18n="nav_arch">Production Systems</a>
           <a href="#experience" data-i18n="nav_exp">Experience</a>
           <a href="#research" data-i18n="nav_research">Research &amp; Teaching</a>
         </nav>
@@ -447,42 +446,9 @@
       </div>
     </section>
 
-    <!-- PRODUCTION ARCHITECTURE CASE STUDIES -->
-    <section id="architecture">
-      <div class="sec-kicker" data-i18n="a_kicker">02 · Production Systems &amp; Patterns</div>
-      <h2 data-i18n="a_title">Selected Architecture Work (Sanitized)</h2>
-      <p class="sec-sub" data-i18n="a_sub">Representative engineering challenges solved in production environments — focused on concurrency, security, reliability, and cost control.</p>
-      <div class="grid-2">
-        <div class="card">
-          <span class="case-badge">Database SRE · FinOps</span>
-          <h3 data-i18n="c1_t">PostgreSQL 17 WAL Bloat Forensics</h3>
-          <p data-i18n="c1_d">Diagnosed an orphaned logical replication slot retaining 1.72 TB of WAL segments for only 1.9 GB of real data (+18.4 GiB/day growth). Released WAL bloat in 80 seconds and migrated cleanly to a bounded instance.</p>
-          <div class="case-metric" data-i18n="c1_m">Storage cost: ~$350/mo → ~$4/mo · 99.9% waste eliminated</div>
-        </div>
-        <div class="card">
-          <span class="case-badge">Agentic Infra · Security</span>
-          <h3 data-i18n="c2_t">Multi-Tenant MCP Server with OAuth 2.1 + PKCE</h3>
-          <p data-i18n="c2_d">Designed an enterprise Model Context Protocol server with RFC 9728/8414/7591 OAuth 2.1 + PKCE S256, isolated per-session SSE servers, strictly read-only database access, and draft-state mutation delegation to the BFF.</p>
-          <div class="case-metric" data-i18n="c2_m">Strict CQRS isolation · Zero direct LLM writes to Postgres</div>
-        </div>
-        <div class="card">
-          <span class="case-badge">Distributed AI · Concurrency</span>
-          <h3 data-i18n="c3_t">Asynchronous Multimodal Agent Orchestration</h3>
-          <p data-i18n="c3_d">Solved real-world messaging bursts (photos, audio, fragmented messages) via temporal turn buffering, debounce queues, a periodic Turn Reaper for orphan recovery, hierarchical context compression, and multi-agent closure consensus.</p>
-          <div class="case-metric" data-i18n="c3_m">Eliminated webhook race conditions &amp; duplicate LLM calls</div>
-        </div>
-        <div class="card">
-          <span class="case-badge">Data Platform · BI-as-Code</span>
-          <h3 data-i18n="c4_t">CDC to BigQuery, dbt Medallion &amp; Declarative BI</h3>
-          <p data-i18n="c4_d">Provisioned Terraform Datastream CDC over Private Service Connect into daily-partitioned BigQuery Bronze tables, 50+ incremental dbt Silver/Gold models via keyless WIF CI/CD, and 1,000+ declarative Superset charts with zero virtual SQL.</p>
-          <div class="case-metric" data-i18n="c4_m">100% IaC &amp; BI-as-Code · Closed-form Gamma-Poisson &amp; Kaplan-Meier SQL</div>
-        </div>
-      </div>
-    </section>
-
     <!-- EXPERIENCE -->
     <section id="experience">
-      <div class="sec-kicker" data-i18n="e_kicker">03 · Career Trajectory</div>
+      <div class="sec-kicker" data-i18n="e_kicker">02 · Career Trajectory</div>
       <h2 data-i18n="e_title">15+ Years of Production Engineering &amp; Leadership</h2>
       <p class="sec-sub" data-i18n="e_sub">Consistent progression across B2B SaaS, European enterprise SRE, multi-cloud consulting, retail scale, fintech, and mission-critical regulatory systems.</p>
       <div class="timeline">
@@ -533,14 +499,17 @@
 
     <!-- RESEARCH, TEACHING & CERTS -->
     <section id="research">
-      <div class="sec-kicker" data-i18n="t_kicker">04 · Research, Teaching &amp; Credentials</div>
+      <div class="sec-kicker" data-i18n="t_kicker">03 · Research, Teaching &amp; Credentials</div>
       <h2 data-i18n="t_title">Scientific Foundations &amp; Academic Teaching</h2>
       <div class="grid-2">
         <div class="card">
-          <span class="case-badge">Published Thesis · LAI2B / USACH</span>
+          <span class="case-badge">Published Thesis · USACH Repository (2018)</span>
           <h3 data-i18n="res_t">Multi-Objective Clustering for Gene Expression Data Analysis</h3>
-          <p data-i18n="res_d">Ingeniería Civil en Informática (USACH, 2015–2018 · Thesis 6.6/7.0). Designed multi-objective optimization &amp; Pareto front clustering tuned with F-Race on bioinformatics datasets at LAI2B. Prior degree: Software Engineering (Duoc UC, 2010–2014).</p>
-          <a class="pub-link" href="https://lai2b.diinf.usach.cl/publications/metodo-de-clustering-multi-objetivo-para-el-analisis-de-datos-de-expresion-genica/" target="_blank" rel="noopener" data-i18n="res_link">View publication record at LAI2B USACH →</a>
+          <p data-i18n="res_d">Ingeniería Civil en Informática (USACH, 2015–2018 · Advisor: Mario Inostroza Ponta). Multi-objective optimization &amp; Pareto front clustering tuned on bioinformatics datasets (80 pp., CC-BY Open Access). Prior degree: Software Engineering (Duoc UC, 2010–2014).</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;">
+            <a class="pub-link" style="margin-top:0;" href="https://repositorio.usach.cl/discovery/delivery/56USACH_INST:REPOSITORIO/1226587900006116" target="_blank" rel="noopener" data-i18n="res_pdf">Read / Download Full PDF (USACH) →</a>
+            <a class="pub-link" style="margin-top:0;color:var(--muted);" href="https://repositorio.usach.cl/permalink/56USACH_INST/p6m9oe/alma991885523806116" target="_blank" rel="noopener" data-i18n="res_link">Official USACH Record →</a>
+          </div>
         </div>
         <div class="card">
           <span class="case-badge" data-i18n="edu_badge">Teaching &amp; Certifications</span>
@@ -569,7 +538,7 @@
   <script>
     const copy = {
       en: {
-        nav_pillars: 'Focus', nav_arch: 'Production Systems', nav_exp: 'Experience', nav_research: 'Research & Teaching',
+        nav_pillars: 'Focus', nav_exp: 'Experience', nav_research: 'Research & Teaching',
         hero_kicker: 'Santiago, Chile · Global Remote & Hybrid · 15+ Years',
         hero_role: 'Production-Grade Agentic AI, Cloud SRE & Data Architect · Founding Engineering Lead · CS Lecturer',
         hero_summary: 'Computer Engineer (USACH) bridging cloud infrastructure, 24/7 SRE, cloud data platforms, and production multi-agent AI & MCP systems. I turn complex prototypes into observable, multi-tenant, cost-governed production architectures.',
@@ -579,13 +548,7 @@
         p2_t: 'Agentic AI & Secure MCP', p2_d: 'Multi-agent orchestration, asynchronous turn buffering, secure OAuth 2.1 + PKCE MCP servers, multimodal OCR/Vision pipelines, and production evals.',
         p3_t: 'Data Platforms & BI-as-Code', p3_d: 'Real-time CDC pipelines over private networks, incremental dbt Medallion warehouses, declarative Superset BI-as-Code, and applied statistical modeling.',
         p4_t: 'Engineering Governance', p4_d: 'Spec-Driven Development, architectural decision records (ADRs), multi-tenant Row-Level Security (RLS), and clear technical communication honed through university teaching.',
-        a_kicker: '02 · Production Systems & Patterns', a_title: 'Selected Architecture Work (Sanitized)',
-        a_sub: 'Representative engineering challenges solved in production environments — focused on concurrency, security, reliability, and cost control.',
-        c1_t: 'PostgreSQL 17 WAL Bloat Forensics', c1_d: 'Diagnosed an orphaned logical replication slot retaining 1.72 TB of WAL segments for only 1.9 GB of real data (+18.4 GiB/day growth). Released WAL bloat in 80 seconds and migrated cleanly to a bounded instance.', c1_m: 'Storage cost: ~$350/mo → ~$4/mo · 99.9% waste eliminated',
-        c2_t: 'Multi-Tenant MCP Server with OAuth 2.1 + PKCE', c2_d: 'Designed an enterprise Model Context Protocol server with RFC 9728/8414/7591 OAuth 2.1 + PKCE S256, isolated per-session SSE servers, strictly read-only database access, and draft-state mutation delegation to the BFF.', c2_m: 'Strict CQRS isolation · Zero direct LLM writes to Postgres',
-        c3_t: 'Asynchronous Multimodal Agent Orchestration', c3_d: 'Solved real-world messaging bursts (photos, audio, fragmented messages) via temporal turn buffering, debounce queues, a periodic Turn Reaper for orphan recovery, hierarchical context compression, and multi-agent closure consensus.', c3_m: 'Eliminated webhook race conditions & duplicate LLM calls',
-        c4_t: 'CDC to BigQuery, dbt Medallion & Declarative BI', c4_d: 'Provisioned Terraform Datastream CDC over Private Service Connect into daily-partitioned BigQuery Bronze tables, 50+ incremental dbt Silver/Gold models via keyless WIF CI/CD, and 1,000+ declarative Superset charts with zero virtual SQL.', c4_m: '100% IaC & BI-as-Code · Closed-form Gamma-Poisson & Kaplan-Meier SQL',
-        e_kicker: '03 · Career Trajectory', e_title: '15+ Years of Production Engineering & Leadership',
+        e_kicker: '02 · Career Trajectory', e_title: '15+ Years of Production Engineering & Leadership',
         e_sub: 'Consistent progression across B2B SaaS, European enterprise SRE, multi-cloud consulting, retail scale, fintech, and mission-critical regulatory systems.',
         r1_t: 'Founding Architect & Head of Engineering', r1_d: 'Nov 2025 – Present', r1_p: 'End-to-end architecture across GCP/AWS, Terraform, NestJS, Python, PostgreSQL RLS, Datastream CDC + BigQuery/dbt + Superset BI-as-Code, multimodal AI agents, and OAuth 2.1 MCP infrastructure.',
         r2_o: 'Globant (Tier-1 European Enterprise Client)', r2_p: 'Technical Lead of the 24/7 AWS SRE practice for a tier-1 European enterprise client — owning microservices reliability, CI/CD automation, network hardening, and observability (Prometheus, Grafana, Datadog, CloudWatch).',
@@ -593,12 +556,12 @@
         r4_p: 'Designed and built backend payment services and integrations in TypeScript, NestJS, and GCP; led production releases and Tier-3 database troubleshooting.',
         r5_o: 'Falabella Group', r5_d: 'Oct 2018 – Sep 2020 (2 yrs)', r5_p: 'Led multidisciplinary software & data science squads (ML categorization, Click & Collect, virtual assistants) and operated hybrid Kubernetes clusters (on-prem RKE and GCP GKE) with GitLab CI and data governance.',
         r6_t: 'GIS Software Engineer & Regulatory BI Developer', r6_d: 'Aug 2011 – Oct 2018 (7 yrs)', r6_p: 'Built geospatial web platforms (Node.js, PostGIS, GDAL, ArcGIS/React) and migrated Chile\'s national Regulatory Accounting Calculation Engine and BI systems (Oracle PL/SQL, C#, IBM Cognos, SybaseIQ) at SEC.',
-        t_kicker: '04 · Research, Teaching & Credentials', t_title: 'Scientific Foundations & Academic Teaching',
-        res_t: 'Multi-Objective Clustering for Gene Expression Data Analysis', res_d: 'Ingeniería Civil en Informática (USACH, 2015–2018 · Thesis 6.6/7.0). Designed multi-objective optimization & Pareto front clustering tuned with F-Race on bioinformatics datasets at LAI2B. Prior degree: Software Engineering (Duoc UC, 2010–2014).', res_link: 'View publication record at LAI2B USACH →',
+        t_kicker: '03 · Research, Teaching & Credentials', t_title: 'Scientific Foundations & Academic Teaching',
+        res_t: 'Multi-Objective Clustering for Gene Expression Data Analysis', res_d: 'Ingeniería Civil en Informática (USACH, 2015–2018 · Advisor: Mario Inostroza Ponta). Multi-objective optimization & Pareto front clustering tuned on bioinformatics datasets (80 pp., CC-BY Open Access). Prior degree: Software Engineering (Duoc UC, 2010–2014).', res_pdf: 'Read / Download Full PDF (USACH) →', res_link: 'Official USACH Record →',
         edu_badge: 'Teaching & Certifications', edu_t: 'Adjunct CS Professor & Cloud Credentials', edu_d: 'Part-Time Evening Lecturer at <strong>Duoc UC</strong> (2024–Present) teaching Database Programming, Platform Integration, Spring/Python APIs, and Git/GitHub CI. Former Teaching Assistant at <strong>USACH</strong> (Databases & Computation Theory).'
       },
       es: {
-        nav_pillars: 'Especialidad', nav_arch: 'Sistemas en Producción', nav_exp: 'Trayectoria', nav_research: 'Investigación y Docencia',
+        nav_pillars: 'Especialidad', nav_exp: 'Trayectoria', nav_research: 'Investigación y Docencia',
         hero_kicker: 'Santiago, Chile · Remoto Global e Híbrido · +15 Años',
         hero_role: 'Arquitecta de IA Agéntica, Cloud SRE y Datos en Producción · Líder de Ingeniería · Docente Informática',
         hero_summary: 'Ingeniera Civil en Informática (USACH) conectando infraestructura cloud, operación SRE 24/7, plataformas de datos y sistemas de IA agéntica / MCP en producción. Llevo prototipos complejos a arquitecturas observables, multi-tenant y con control de costos.',
@@ -608,13 +571,7 @@
         p2_t: 'IA Agéntica & MCP Seguro', p2_d: 'Orquestación multi-agente, buffering asíncrono de turnos, servidores MCP con OAuth 2.1 + PKCE, pipelines OCR/Visión multimodal y evals en producción.',
         p3_t: 'Plataformas de Datos & BI-as-Code', p3_d: 'Replicación CDC en tiempo real sobre redes privadas, modelos dbt Medallion incrementales, Apache Superset declarativo como código y modelamiento estadístico.',
         p4_t: 'Gobernanza de Ingeniería', p4_d: 'Spec-Driven Development, registros de decisión (ADRs), Row-Level Security (RLS) multi-tenant y comunicación técnica clara reforzada por la docencia universitaria.',
-        a_kicker: '02 · Arquitectura Aplicada', a_title: 'Casos de Ingeniería en Producción (Sanitizados)',
-        a_sub: 'Desafíos representativos resueltos en producción con foco en concurrencia, seguridad, confiabilidad y control de costos.',
-        c1_t: 'Forense de WAL Bloat en PostgreSQL 17', c1_d: 'Diagnóstico de un slot de replicación lógica huérfano reteniendo 1,72 TB de WAL para solo 1,9 GB de datos reales (+18,4 GiB/día). Liberación del WAL en 80 segundos y migración limpia a instancia acotada.', c1_m: 'Costo de disco: ~$350/mes → ~$4/mes · 99,9% desperdicio eliminado',
-        c2_t: 'Servidor MCP Multi-Tenant con OAuth 2.1 + PKCE', c2_d: 'Diseño de servidor Model Context Protocol con OAuth 2.1 + PKCE S256 (RFC 9728/8414/7591), sesiones SSE aisladas, acceso estrictamente solo lectura a PostgreSQL y delegación de mutaciones en estado DRAFT al BFF.', c2_m: 'Aislamiento CQRS estricto · Cero escrituras directas del LLM a BD',
-        c3_t: 'Orquestación de Agentes Multimodales Asíncronos', c3_d: 'Manejo de ráfagas reales de mensajería (fotos, audios, textos cortados) con buffering temporal, colas debounce, Turn Reaper periódico, compresión jerárquica de contexto y consenso de cierre multi-agente.', c3_m: 'Eliminación de race conditions e invocaciones duplicadas al LLM',
-        c4_t: 'Datastream CDC, dbt Medallion y BI-as-Code', c4_d: 'Terraform Datastream CDC sobre Private Service Connect hacia tablas BigQuery particionadas por día, 50+ modelos dbt incrementales con CI/CD WIF sin llaves y 1.000+ gráficos declarativos en Superset sin SQL virtual.', c4_m: '100% IaC & BI-as-Code · Modelos Gamma-Poisson y Kaplan-Meier en SQL',
-        e_kicker: '03 · Trayectoria', e_title: '+15 Años en Ingeniería de Producción y Liderazgo',
+        e_kicker: '02 · Trayectoria', e_title: '+15 Años en Ingeniería de Producción y Liderazgo',
         e_sub: 'Progresión continua en SaaS B2B, operación SRE para clientes enterprise europeos, consultoría multi-cloud, retail, fintech y sistemas regulatorios críticos.',
         r1_t: 'Arquitecta Fundadora & Head of Engineering', r1_d: 'Nov 2025 – Presente', r1_p: 'Arquitectura end-to-end en GCP/AWS, Terraform, NestJS, Python, PostgreSQL RLS, Datastream CDC + BigQuery/dbt + Superset BI-as-Code, agentes IA multimodales e infraestructura MCP OAuth 2.1.',
         r2_o: 'Globant (Cliente Enterprise Europa Tier-1)', r2_p: 'Líder técnica del equipo SRE 24/7 en AWS para un cliente europeo tier-1 — confiabilidad de microservicios, CI/CD, seguridad de red y observabilidad (Prometheus, Grafana, Datadog, CloudWatch).',
@@ -622,8 +579,8 @@
         r4_p: 'Diseño y desarrollo de servicios backend e integraciones de pago en TypeScript, NestJS y GCP; puestas en producción y soporte nivel 3 de base de datos.',
         r5_o: 'Grupo Falabella', r5_d: 'Oct 2018 – Sep 2020 (2 años)', r5_p: 'Liderazgo de equipos multidisciplinarios (software y data science: modelos ML de categorización, Click & Collect, asistentes virtuales) y operación de clústeres Kubernetes híbridos (RKE on-prem y GKE en GCP).',
         r6_t: 'Ingeniera GIS & Desarrolladora de Sistemas BI Regulatorios', r6_d: 'Ago 2011 – Oct 2018 (7 años)', r6_p: 'Plataformas geoespaciales fullstack (Node.js, PostGIS, GDAL, ArcGIS/React) y migración del Motor Nacional de Contabilidad Regulatoria y sistemas BI (Oracle PL/SQL, C#, IBM Cognos, SybaseIQ) en la SEC.',
-        t_kicker: '04 · Investigación, Docencia y Credenciales', t_title: 'Base Científica y Docencia Universitaria',
-        res_t: 'Método de clustering multi-objetivo para datos de expresión génica', res_d: 'Ingeniería Civil en Informática (USACH, 2015–2018 · Tesis 6.6/7.0). Optimización multi-objetivo y fronteras de Pareto sintonizadas con F-Race sobre datos bioinformáticos en LAI2B. Título previo: Ingeniería en Informática (Duoc UC, 2010–2014).', res_link: 'Ver registro de publicación en LAI2B USACH →',
+        t_kicker: '03 · Investigación, Docencia y Credenciales', t_title: 'Base Científica y Docencia Universitaria',
+        res_t: 'Método de clustering multi-objetivo para datos de expresión génica', res_d: 'Ingeniería Civil en Informática (USACH, 2015–2018 · Prof. guía: Mario Inostroza Ponta). Optimización multi-objetivo y fronteras de Pareto aplicadas a datos bioinformáticos (80 págs., acceso abierto CC-BY). Título previo: Ingeniería en Informática (Duoc UC, 2010–2014).', res_pdf: 'Ver / Descargar PDF Completo (USACH) →', res_link: 'Ficha Oficial Repositorio USACH →',
         edu_badge: 'Docencia y Certificaciones', edu_t: 'Docente Universitaria y Credenciales Cloud', edu_d: 'Docente vespertina part-time en <strong>Duoc UC</strong> (2024–Presente) en Programación de Bases de Datos, Integración de Plataformas, APIs Spring/Python y Git/GitHub CI. Ex-ayudante en <strong>USACH</strong> (Bases de Datos y Teoría de la Computación).'
       }
     };
